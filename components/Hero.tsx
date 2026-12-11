@@ -270,7 +270,8 @@ export default function Hero() {
             <Magnetic className="col-span-2 md:col-span-1">
               <FillButton
                 href="#projects"
-                className="h-12 w-full bg-foreground px-6 text-sm md:w-auto font-medium text-background shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
+                fillClass="hidden"
+                className="h-12 w-full border border-foreground/15 bg-background/80 px-6 text-sm font-medium transition-colors duration-300 md:w-auto hover:border-foreground hover:bg-foreground hover:text-background"
               >
                 View My Work
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover/fill:translate-x-0.5 group-hover/fill:-translate-y-0.5" />
@@ -290,9 +291,10 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={openResume}
-                className="group inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 md:w-auto rounded-full border border-foreground/15 bg-background/80 px-6 text-sm font-medium transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+                data-slime=""
+                className="group inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 md:w-auto rounded-full bg-foreground px-6 text-sm font-medium text-background shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]"
               >
-                Résumé
+                Resume
                 <FileText className="h-4 w-4" />
               </button>
             </Magnetic>

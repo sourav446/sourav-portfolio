@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import ContactDialog from "@/components/Contact";
 import ResumeModal from "@/components/ResumeModal";
 import LazySections, { LazyChat, LazyFooter } from "@/components/LazySections";
+import SlimeLayer from "@/components/SlimeLayer";
 
 export default function Page() {
   return (
@@ -29,6 +30,8 @@ export default function Page() {
       <ContactDialog />
       <ResumeModal />
       <LazyChat />
+      {/* Slime threads that reach from the marked buttons (data-slime) toward the cursor */}
+      <SlimeLayer />
     </Providers>
   );
 }

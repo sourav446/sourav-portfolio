@@ -15,6 +15,7 @@ import { LmsVisual, PmtVisual } from "@/components/ProjectMocks";
 import { useSpotlight } from "@/components/motion/useSpotlight";
 import { useMediaQuery } from "@/components/motion/useMediaQuery";
 import CaseStudyLink from "@/components/CaseStudyLink";
+import ProjectAccordion from "@/components/ProjectAccordion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -474,9 +475,6 @@ function ProjectCarousel({ items }: { items: Project[] }) {
 }
 
 export default function Work() {
-  // The sideways gallery needs room for a full card: wide and tall enough. Otherwise a vertical list.
-  const isLg = useMediaQuery("(min-width: 1280px) and (min-height: 700px)");
-
   return (
     <section id="projects" className="scroll-mt-20 pt-12 pb-16 md:pt-28 md:pb-28">
       <div className="shell">
@@ -487,12 +485,9 @@ export default function Work() {
         />
       </div>
 
-      {isLg ? (
-        <HorizontalGallery items={projects} />
-      ) : (
-        // Phones, tablets and small laptops: swipe carousel.
-        <ProjectCarousel items={projects} />
-      )}
+      {/* Expanding cards (desktop row / stacked on phones). The earlier pinned gallery and swipe
+          carousel are kept below, unused, in case we want to switch back. */}
+      <ProjectAccordion items={projects} />
     </section>
   );
 }

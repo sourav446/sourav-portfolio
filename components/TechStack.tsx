@@ -47,6 +47,7 @@ import {
 } from "lucide-react";
 import { projectsUsing, skillInfo, skills } from "@/lib/content";
 import { EASE, SectionHeader } from "@/components/motion/Reveal";
+import SkillWeb from "@/components/SkillWeb";
 import { gsap } from "gsap";
 import { useIsLg } from "@/components/motion/useIsLg";
 import { useFinePointer } from "@/components/motion/useFinePointer";
@@ -1057,18 +1058,17 @@ export default function TechStack() {
     else setOverlayFs(true);
   };
 
-  // Remember the visitor's choice (per browser; falls back to the default if storage is blocked).
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(VIEW_KEY) === "interactive") setView("interactive");
-    } catch {}
-  }, []);
+  // "Interactive" is the spider-web skills map, and it always opens full screen (this click is the
+  // user gesture the Fullscreen API needs). Leaving full screen goes back to the quick view.
   const changeView = (v: View) => {
     setView(v);
-    try {
-      localStorage.setItem(VIEW_KEY, v);
-    } catch {}
+    if (v === "interactive" && !fullscreen) toggleFullscreen();
   };
+  const wasFullscreen = useRef(false);
+  useEffect(() => {
+    if (wasFullscreen.current && !fullscreen) setView("quick");
+    wasFullscreen.current = fullscreen;
+  }, [fullscreen]);
 
   const onOpen = (skill: string, el: HTMLButtonElement) => {
     opener.current = el;
@@ -1102,12 +1102,21 @@ export default function TechStack() {
           // Desktop with a mouse: proximity skill cloud by default, or the quick list.
           <>
             {fullscreen ? (
-              <p className="mb-5 flex items-center gap-3 font-display text-2xl font-medium tracking-[-0.03em]">
-                Skills
-                <span className="font-mono text-[11px] font-normal tracking-[0.14em] text-muted-foreground uppercase">
-                  Full screen · Esc to exit
-                </span>
-              </p>
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <p className="flex items-center gap-3 font-display text-2xl font-medium tracking-[-0.03em]">
+                  Skills
+                  <span className="font-mono text-[11px] font-normal tracking-[0.14em] text-muted-foreground uppercase">
+                    Hover a skill · Esc to exit
+                  </span>
+                </p>
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  className="cursor-pointer rounded-full border border-border bg-card px-4 py-2 text-[13px] font-medium transition-colors hover:border-foreground"
+                >
+                  Exit full screen
+                </button>
+              </div>
             ) : null}
             {view === "interactive" || fullscreen ? (
               <motion.div
@@ -1117,11 +1126,7 @@ export default function TechStack() {
                 transition={{ duration: 0.4 }}
                 className={fullscreen ? "flex min-h-0 flex-1 flex-col" : ""}
               >
-                <SkillCloud
-                  onOpen={onOpen}
-                  fullscreen={fullscreen}
-                  onToggleFullscreen={toggleFullscreen}
-                />
+                <SkillWeb onOpen={onOpen} />
               </motion.div>
             ) : (
               <SkillList key="quick" onOpen={onOpen} />

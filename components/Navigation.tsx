@@ -136,7 +136,7 @@ export default function Navigation() {
               </svg>
               {/* Coin: "SG" on the front, my face on the back */}
               {/* data-intro-target: the intro's full name flies into this coin */}
-              <span data-intro-target className="relative h-9 w-9 [perspective:500px]">
+              <span data-intro-target data-slime="#18181b" className="relative h-9 w-9 [perspective:500px]">
                 <span
                   className={`relative block h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.34,1.4,0.5,1)] [transform-style:preserve-3d] motion-safe:group-hover/logo:[transform:rotateY(180deg)] ${
                     coinFlipped ? "[transform:rotateY(180deg)]" : ""
@@ -222,10 +222,11 @@ export default function Navigation() {
               <FillButton
                 href={profile.resume}
                 onClick={resumeClick}
-                fillClass="bg-foreground"
-                className="h-11 bg-accent px-5 text-[13px] font-medium text-accent-foreground"
+                data-slime=""
+                fillClass="hidden"
+                className="h-11 bg-foreground px-5 text-[13px] font-medium text-background"
               >
-                Résumé
+                Resume
               </FillButton>
             </Magnetic>
           </div>

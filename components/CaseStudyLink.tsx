@@ -10,6 +10,7 @@ export default function CaseStudyLink({ slug, className = "" }: { slug: string; 
   return (
     <a
       href={`/work/${slug}`}
+      data-slime=""
       className={`group/cs inline-flex h-10 w-fit items-center gap-2.5 rounded-full bg-foreground py-1 pr-1 pl-5 text-sm font-medium text-background transition-[box-shadow,transform] duration-300 hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.55)] active:scale-[0.98] ${className}`}
     >
       Read case study

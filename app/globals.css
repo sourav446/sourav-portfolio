@@ -643,3 +643,41 @@ html[data-intro-go] .intro-sg {
     stroke-dashoffset: 0;
   }
 }
+
+/* ── Projects: expanding cards (components/ProjectAccordion.tsx) ─────── */
+/* A fine web spins into the open card's corner… */
+.project-silk path {
+  fill: none;
+  stroke: rgba(110, 92, 80, 0.38);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.project-silk-spoke {
+  stroke-width: 0.8;
+  animation: spider-draw 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.12s + var(--i) * 0.03s);
+}
+.project-silk-spiral {
+  stroke-width: 0.6;
+  animation: spider-draw 0.8s ease-out 0.35s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-silk path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Projects auto-play: the line along the open card fills up, then the next project opens */
+.project-progress {
+  transform: scaleX(0);
+  animation-name: project-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes project-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
