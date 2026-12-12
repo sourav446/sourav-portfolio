@@ -1,5 +1,6 @@
 "use client";
 
+import ExperienceText from "@/components/ExperienceText";
 import { useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { quickFacts } from "@/lib/content";
@@ -49,7 +50,7 @@ export default function About() {
               variants={item}
               className="font-display text-2xl leading-[1.3] tracking-[-0.02em] md:text-[28px]"
             >
-              Frontend developer with 1.7+ years building production web apps with{" "}
+              Frontend developer with <ExperienceText style="long" /> of experience building production web apps with{" "}
               <strong className="font-medium">React.js, Next.js and TypeScript</strong>.
             </motion.p>
             <motion.p variants={item} className="text-base leading-relaxed text-muted-foreground">

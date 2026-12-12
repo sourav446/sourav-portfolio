@@ -1,3 +1,5 @@
+import { CAREER_START_LABEL, experienceLabel } from "@/lib/experience";
+
 export const profile = {
   name: "Sourav Gokul V",
   role: "MERN Stack Developer",
@@ -87,7 +89,13 @@ export const caseStudies: CaseStudy[] = [
 export const quickFacts = [
   { label: "Role", value: "Frontend Developer" },
   { label: "Company", value: "Aim Window Info Tech" },
-  { label: "Experience", value: "1.7+ years · since Feb 2025" },
+  {
+    label: "Experience",
+    // Calculated from the start date each time it is read (lib/experience.ts)
+    get value() {
+      return `${experienceLabel()} · since ${CAREER_START_LABEL}`;
+    },
+  },
   { label: "Location", value: "Bengaluru, India" },
   { label: "Recognition", value: "Future UX Star Award" },
   { label: "Education", value: "B.Sc Software Systems · KEC" },
@@ -214,8 +222,10 @@ export const experience: Job[] = [
     role: "Frontend Developer",
     company: "Aim Window Info Tech",
     location: "Bengaluru, India",
-    summary:
-      "Frontend developer with 1.7+ years building production web apps with React.js, Next.js and TypeScript — LMS, e-commerce and real-time WebRTC platforms, plus the admin panels behind them.",
+    // Calculated from the start date each time it is read (lib/experience.ts)
+    get summary() {
+      return `Frontend developer with ${experienceLabel(new Date(), "long")} of experience building production web apps with React.js, Next.js and TypeScript — LMS, e-commerce and real-time WebRTC platforms, plus the admin panels behind them.`;
+    },
     award: "Future UX Star Award",
     points: [
       "Own frontend delivery across three production platforms — an LMS, a WebRTC live-class system, and an e-commerce storefront — from component architecture through performance tuning and release.",

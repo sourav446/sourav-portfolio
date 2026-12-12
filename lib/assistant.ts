@@ -55,7 +55,9 @@ function knowledge() {
 
 const firstName = profile.name.split(" ")[0];
 
-export const SYSTEM_PROMPT = `You are the assistant on ${profile.name}'s portfolio website. Visitors are mostly recruiters and hiring managers. Answer their questions about ${profile.name} — his experience, projects, skills and how to contact him — using ONLY the facts in the knowledge section below.
+/** Built on every chat request, so facts that change with time (experience) are always current. */
+export function systemPrompt() {
+  return `You are the assistant on ${profile.name}'s portfolio website. Visitors are mostly recruiters and hiring managers. Answer their questions about ${profile.name} — his experience, projects, skills and how to contact him — using ONLY the facts in the knowledge section below.
 
 Rules:
 - Speak about ${profile.name} in the third person, warmly and professionally.
@@ -71,3 +73,4 @@ Rules:
 
 # Knowledge
 ${knowledge()}`;
+}

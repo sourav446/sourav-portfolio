@@ -16,6 +16,8 @@ import { EASE } from "@/components/motion/Reveal";
 import { openContact } from "@/components/Contact";
 import Magnetic from "@/components/motion/Magnetic";
 import FillButton from "@/components/motion/FillButton";
+import ExperienceText from "@/components/ExperienceText";
+import { CAREER_START_LABEL } from "@/lib/experience";
 import { useFinePointer } from "@/components/motion/useFinePointer";
 import { useMediaQuery } from "@/components/motion/useMediaQuery";
 
@@ -71,7 +73,7 @@ function AccentLine({ play }: { play: boolean }) {
 
 /**
  * Career timeline under the title: a short line grows from "Feb 2025" to a live, pulsing dot
- * and "1.7+ yrs of experience".
+ * and the live experience ("1 yr 10 mos of experience", from lib/experience.ts).
  */
 function ExperienceLine({ play }: { play: boolean }) {
   const start = 0.35 + ACCENT_WORDS.length * 0.22 + 0.2;
@@ -82,7 +84,7 @@ function ExperienceLine({ play }: { play: boolean }) {
       transition={{ duration: 0.6, ease: EASE, delay: start }}
       className="mt-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] uppercase min-[380px]:gap-2.5 min-[380px]:tracking-[0.1em] sm:gap-3 sm:tracking-[0.14em] md:justify-center desk:justify-start"
     >
-      <span className="whitespace-nowrap text-foreground/55">Feb 2025</span>
+      <span className="whitespace-nowrap text-foreground/55">{CAREER_START_LABEL}</span>
       <motion.span
         aria-hidden
         initial={{ scaleX: 0 }}
@@ -95,7 +97,7 @@ function ExperienceLine({ play }: { play: boolean }) {
         <span className="relative h-2 w-2 rounded-full bg-accent" />
       </span>
       <span className="whitespace-nowrap text-foreground">
-        <span className="font-semibold">1.7+ yrs</span> of experience
+        <ExperienceText className="font-semibold" /> of experience
       </span>
     </motion.p>
   );

@@ -1,7 +1,7 @@
 import { google, type GoogleLanguageModelOptions } from "@ai-sdk/google";
 import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from "ai";
 import { z } from "zod";
-import { SYSTEM_PROMPT } from "@/lib/assistant";
+import { systemPrompt } from "@/lib/assistant";
 import { profile } from "@/lib/content";
 import { callbackLimited, sendCallbackEmail } from "@/lib/callback";
 
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: google(MODEL),
-    system: SYSTEM_PROMPT,
+    system: systemPrompt(),
     messages: await convertToModelMessages(trimmed),
     // Tool: the model can email Sourav a recruiter's callback request (after confirming details).
     tools: {
